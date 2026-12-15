@@ -261,7 +261,7 @@ Set `origin` in `server/index.js` CORS config to your frontend domain.
 
 - **Frontend:** React 18, Vite, React Router, Tailwind CSS, Lucide icons, Socket.io-client
 - **Backend:** Node.js, Express, Mongoose, Socket.io, `form-data`
-- **LLM:** Ollama (`qwen2.5:latest`, `nomic-embed-text`) — runs locally via Metal GPU (M3)
+- **LLM:** Ollama (`qwen2.5:latest`, `nomic-embed-text`) — runs locally on the host machine; hardware acceleration depends on system support.
 - **Database:** MongoDB
 - **Voice:** Browser Web Speech API (no external service)
 - **Auth:** JWT (jsonwebtoken)
