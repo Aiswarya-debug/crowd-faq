@@ -110,7 +110,9 @@ PORT=5001
 
 ```bash
 # client/.env
-VITE_API_URL=http://localhost:5001
+MONGO_URI=mongodb://localhost:27017/crowd
+JWT_SECRET=your-secret-here
+PORT=5001
 ```
 
 ### 3. Start backend
@@ -135,12 +137,12 @@ npx vite --host 0.0.0.0
 
 ```bash
 # server/seeds/data.js contains demo users and categories
-node seeds/seed.js   # or run via MongoDB Compass / mongosh
+npm run seed   # or run via MongoDB Compass / mongosh
 ```
 
 **Demo credentials:**
-- `admin@crowd.faq` / `password123`
-- `demo@crowd.faq` / `password123`
+- - Demo login credentials: Create accounts using the registration page, or configure demo accounts locally.
+
 
 ---
 
