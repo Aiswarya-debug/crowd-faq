@@ -1,5 +1,7 @@
-import { createContext, useContext, useEffect, useRef } from 'react'
+﻿import { createContext, useContext, useEffect, useRef } from 'react'
 import { io } from 'socket.io-client'
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001'
 
 const SocketContext = createContext(null)
 
@@ -10,7 +12,7 @@ export function SocketProvider({ children }) {
     const token = localStorage.getItem('token')
     if (!token) return
 
-    const socket = io('http://localhost:5001', {
+    const socket = io(API_URL, {
       auth: { token },
       transports: ['websocket', 'polling'],
     })
@@ -18,8 +20,8 @@ export function SocketProvider({ children }) {
 
     window._socketIo = { io: (url, opts) => io(url, { ...opts, auth: { token } }) }
 
-    socket.on('connect', () => console.log('🔌 Socket connected'))
-    socket.on('disconnect', () => console.log('🔌 Socket disconnected'))
+    socket.on('connect', () => console.log('ðŸ”Œ Socket connected'))
+    socket.on('disconnect', () => console.log('ðŸ”Œ Socket disconnected'))
     socket.on('activity', (data) => {
       window.dispatchEvent(new CustomEvent('socket-activity', { detail: data }))
     })

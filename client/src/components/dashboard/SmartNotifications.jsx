@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+﻿import { useState, useEffect, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Bell, BellOff, X, RefreshCw } from 'lucide-react'
 
@@ -6,8 +6,8 @@ const API = '/api'
 const token = () => localStorage.getItem('token')
 
 const icons = {
-  duplicate: '🔗', spam: '🛡️', ai: '🤖',
-  trending: '📈', info: 'ℹ️', faq: '📝', warning: '⚠️',
+  duplicate: 'ðŸ”—', spam: 'ðŸ›¡ï¸', ai: 'ðŸ¤–',
+  trending: 'ðŸ“ˆ', info: 'â„¹ï¸', faq: 'ðŸ“', warning: 'âš ï¸',
 }
 
 const variantStyles = {
@@ -49,7 +49,7 @@ export function SmartNotifications({ refreshKey = 0 }) {
 
   // SSE real-time stream
   useEffect(() => {
-    const es = new EventSource(`http://localhost:5001/api/notifications/stream?token=${token()}`)
+    const es = new EventSource(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/notifications/stream?token=${token()}`)
     esRef.current = es
     es.onopen  = () => setConnected(true)
     es.onerror = () => setConnected(false)
@@ -136,7 +136,7 @@ export function SmartNotifications({ refreshKey = 0 }) {
                 className={`p-2.5 rounded-xl border transition-colors ${variantStyles[notif.variant] || ''}`}
               >
                 <div className="flex items-start gap-2">
-                  <span className="text-sm shrink-0 mt-0.5">{icons[notif.type] || '🔔'}</span>
+                  <span className="text-sm shrink-0 mt-0.5">{icons[notif.type] || 'ðŸ””'}</span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[12px] font-semibold text-gray-800 dark:text-gray-200 leading-tight">
@@ -173,3 +173,4 @@ export function SmartNotifications({ refreshKey = 0 }) {
     </div>
   )
 }
+

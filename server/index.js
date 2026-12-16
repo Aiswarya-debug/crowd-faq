@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -23,15 +23,17 @@ const Activity = require('./models/Activity');
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = [process.env.CLIENT_URL, 'http://localhost:5173'].filter(Boolean);
+
 const io = new Server(server, {
-  cors: { origin: 'http://localhost:5173', credentials: true },
+  cors: { origin: allowedOrigins, credentials: true },
 });
 
 app.set('io', io);
 app.broadcast = (event, data) => io.emit(event, data);
 
 app.use(helmet());
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -87,8 +89,8 @@ const start = async () => {
   try {
     await connectDB();
     server.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
-      console.log(`🔌 Socket.io ready`);
+      console.log(`ðŸš€ Server running on http://localhost:${PORT}`);
+      console.log(`ðŸ”Œ Socket.io ready`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+﻿import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Badge } from '../ui/GlassCard'
 import { Activity, RefreshCw } from 'lucide-react'
@@ -7,13 +7,13 @@ const API = '/api'
 const token = () => localStorage.getItem('token')
 
 const typeConfig = {
-  faq_created:    { icon: '📝', bg: 'bg-brand-50 dark:bg-brand-900/20' },
-  ai_response:    { icon: '🤖', bg: 'bg-violet-50 dark:bg-violet-900/20' },
-  user_signup:    { icon: '👋', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-  admin_action:   { icon: '🛡️', bg: 'bg-amber-50 dark:bg-amber-900/20' },
-  issue_resolved: { icon: '✅', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-  faq_voted:      { icon: '⬆️', bg: 'bg-orange-50 dark:bg-orange-900/20' },
-  comment_added:  { icon: '💬', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+  faq_created:    { icon: 'ðŸ“', bg: 'bg-brand-50 dark:bg-brand-900/20' },
+  ai_response:    { icon: 'ðŸ¤–', bg: 'bg-violet-50 dark:bg-violet-900/20' },
+  user_signup:    { icon: 'ðŸ‘‹', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+  admin_action:   { icon: 'ðŸ›¡ï¸', bg: 'bg-amber-50 dark:bg-amber-900/20' },
+  issue_resolved: { icon: 'âœ…', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+  faq_voted:      { icon: 'â¬†ï¸', bg: 'bg-orange-50 dark:bg-orange-900/20' },
+  comment_added:  { icon: 'ðŸ’¬', bg: 'bg-blue-50 dark:bg-blue-900/20' },
 }
 
 export function LiveActivityFeed({ refreshKey = 0 }) {
@@ -54,7 +54,7 @@ export function LiveActivityFeed({ refreshKey = 0 }) {
     try {
       const { io } = window._socketIo || {}
       if (!io) return
-      const socket = io('http://localhost:5001', { transports: ['websocket'] })
+      const socket = io(import.meta.env.VITE_API_URL || 'http://localhost:5001', { transports: ['websocket'] })
       wsRef.current = socket
       socket.on('connect', () => setConnected(true))
       socket.on('disconnect', () => setConnected(false))
@@ -136,7 +136,7 @@ export function LiveActivityFeed({ refreshKey = 0 }) {
                       {activity.description}
                     </p>
                     <p className="text-[11px] text-gray-400 mt-0.5">
-                      {activity.user?.name?.split(' ')[0] || 'System'} · {formatTimeAgo(activity.createdAt)}
+                      {activity.user?.name?.split(' ')[0] || 'System'} Â· {formatTimeAgo(activity.createdAt)}
                     </p>
                   </div>
                   {isNew && <span className="w-1.5 h-1.5 bg-brand-500 rounded-full shrink-0 mt-1.5" />}
@@ -157,3 +157,4 @@ function formatTimeAgo(date) {
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
   return `${Math.floor(diff / 86400)}d ago`
 }
+

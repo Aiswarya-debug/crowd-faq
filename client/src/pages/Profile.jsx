@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+﻿import { useState, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { Loader, Save, X, Camera, Github } from 'lucide-react'
@@ -6,6 +6,7 @@ import { GITHUB_PROFILE_URL, GITHUB_USERNAME } from '../config/github'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const API = '/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001'
 const token = () => localStorage.getItem('token')
 
 function Avatar({ name, url, size = 72 }) {
@@ -52,7 +53,7 @@ function StatBadge({ label, value, color }) {
       borderRadius: 10, padding: '12px 16px', flex: 1,
     }}>
       <span style={{ fontSize: 20, fontWeight: 800, color: color || 'var(--text)', letterSpacing: '-0.04em', lineHeight: 1 }}>
-        {value ?? '—'}
+        {value ?? 'â€”'}
       </span>
       <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
         {label}
@@ -165,7 +166,7 @@ export default function Profile() {
   return (
     <div style={{ padding: '24px', maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
 
-      {/* ── Page header ─────────────────────────────────────────── */}
+      {/* â”€â”€ Page header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <h1 style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.02em' }}>
@@ -206,13 +207,13 @@ export default function Profile() {
               className="btn-secondary"
               style={{ height: 34, fontSize: 13, display: 'flex', alignItems: 'center', gap: 5 }}
             >
-              ✏️ Edit Profile
+              âœï¸ Edit Profile
             </motion.button>
           )}
         </AnimatePresence>
       </div>
 
-      {/* ── Profile header card ─────────────────────────────────── */}
+      {/* â”€â”€ Profile header card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div style={{
         background: 'var(--surface)',
         border: '1px solid var(--border)',
@@ -236,7 +237,7 @@ export default function Profile() {
         <div style={{ position: 'relative', flexShrink: 0, zIndex: 1 }}>
           <Avatar
             name={user?.name}
-            url={avatarPreview || user?.avatar ? `http://localhost:5001${user?.avatar}` : null}
+            url={avatarPreview || user?.avatar ? `${API_URL}${user?.avatar}` : null}
             size={72}
           />
           {editing && (
@@ -314,14 +315,14 @@ export default function Profile() {
         </div>
       </div>
 
-      {/* ── Stats row ───────────────────────────────────────────── */}
+      {/* â”€â”€ Stats row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div style={{ display: 'flex', gap: 10 }}>
-        <StatBadge label="XP Earned"  value={user?.xp?.toLocaleString() ?? '—'} color="var(--accent)" />
+        <StatBadge label="XP Earned"  value={user?.xp?.toLocaleString() ?? 'â€”'} color="var(--accent)" />
         <StatBadge label="Role"       value={user?.role} />
-        <StatBadge label="Member Since" value={user?.createdAt ? new Date(user.createdAt).getFullYear() : '—'} />
+        <StatBadge label="Member Since" value={user?.createdAt ? new Date(user.createdAt).getFullYear() : 'â€”'} />
       </div>
 
-      {/* ── Info & Account settings ─────────────────────────────── */}
+      {/* â”€â”€ Info & Account settings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div style={{
         background: 'var(--surface)',
         border: '1px solid var(--border)',
@@ -340,7 +341,7 @@ export default function Profile() {
         </div>
 
         <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {/* Email — read only */}
+          {/* Email â€” read only */}
           <div>
             <label className="label">Email address</label>
             <input
@@ -377,7 +378,7 @@ export default function Profile() {
           <div>
             <label className="label">
               Bio
-              {editing && <span style={{ color: 'var(--text-3)', fontWeight: 400, marginLeft: 5 }}>· {form.bio.length}/200</span>}
+              {editing && <span style={{ color: 'var(--text-3)', fontWeight: 400, marginLeft: 5 }}>Â· {form.bio.length}/200</span>}
             </label>
             {editing ? (
               <textarea
@@ -386,7 +387,7 @@ export default function Profile() {
                 onChange={handleChange}
                 className="textarea"
                 rows={3}
-                placeholder="Tell your team a bit about yourself…"
+                placeholder="Tell your team a bit about yourselfâ€¦"
                 maxLength={200}
                 style={{ maxWidth: 480 }}
               />
@@ -411,7 +412,7 @@ export default function Profile() {
           )}
         </div>
 
-        {/* Delete avatar — only when editing */}
+        {/* Delete avatar â€” only when editing */}
         {editing && user?.avatar && (
           <div style={{ padding: '0 20px 16px' }}>
             <button
@@ -428,7 +429,7 @@ export default function Profile() {
         )}
       </div>
 
-      {/* ── Danger zone ────────────────────────────────────────── */}
+      {/* â”€â”€ Danger zone â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div style={{
         background: 'var(--surface)',
         border: '1px solid rgba(220,38,38,0.15)',
@@ -456,7 +457,7 @@ export default function Profile() {
         </button>
       </div>
 
-      {/* ── GitHub integration ──────────────────────────────────── */}
+      {/* â”€â”€ GitHub integration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div style={{
         background: 'var(--surface)',
         border: '1px solid var(--border)',
@@ -489,7 +490,7 @@ export default function Profile() {
             rel="noopener noreferrer"
             className="btn-secondary btn-sm"
           >
-            View ↗
+            View â†—
           </a>
         </div>
       </div>
@@ -497,3 +498,4 @@ export default function Profile() {
     </div>
   )
 }
+
